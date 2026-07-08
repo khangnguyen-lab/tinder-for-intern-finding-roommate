@@ -21,3 +21,7 @@ uploads/*
 # Claude session config (keep .claude/skills/ tracked)
 .claude/settings.local.json
 .claude/launch.json
+
+# Frontend
+web/node_modules/
+web/dist/

@@ -1,7 +1,7 @@
 """InternRoomie — Tinder-style roommate matching for interns.
 
 FastAPI application entry point: REST API, WebSocket endpoint for real-time
-chat, and the static single-page frontend.
+chat, and the React SPA frontend (built into web/dist, with static/ fallback).
 """
 
 from contextlib import asynccontextmanager
@@ -18,7 +18,10 @@ from app.routers import admin, auth, matches, messages, profiles, safety, swipes
 from app.security import decode_token
 from app.ws import manager
 
-STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
+ROOT = Path(__file__).resolve().parent.parent
+WEB_DIST = ROOT / "web" / "dist"
+LEGACY_STATIC = ROOT / "static"
+FRONTEND_DIR = WEB_DIST if (WEB_DIST / "index.html").exists() else LEGACY_STATIC
 
 
 @asynccontextmanager
@@ -50,7 +53,6 @@ async def websocket_endpoint(ws: WebSocket):
     try:
         while True:
             data = await ws.receive_json()
-            # Relay typing indicators to the other participant
             if data.get("type") == "typing" and data.get("to_user_id"):
                 await manager.send_to_user(
                     data["to_user_id"],
@@ -63,9 +65,26 @@ async def websocket_endpoint(ws: WebSocket):
 
 
 app.mount("/uploads", StaticFiles(directory=UPLOAD_DIR), name="uploads")
-app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+
+if (FRONTEND_DIR / "assets").exists():
+    app.mount("/assets", StaticFiles(directory=FRONTEND_DIR / "assets"), name="assets")
+if LEGACY_STATIC.exists():
+    app.mount("/static", StaticFiles(directory=LEGACY_STATIC), name="static")
 
 
 @app.get("/", include_in_schema=False)
 def index() -> FileResponse:
-    return FileResponse(STATIC_DIR / "index.html")
+    return FileResponse(FRONTEND_DIR / "index.html")
+
+
+@app.get("/{full_path:path}", include_in_schema=False)
+def spa_fallback(full_path: str) -> FileResponse:
+    """Serve the SPA for client-side routes; keep API/WS/uploads alone."""
+    if full_path.startswith(("api/", "ws", "uploads/", "docs", "openapi", "redoc", "assets/", "static/")):
+        from fastapi import HTTPException
+
+        raise HTTPException(status_code=404)
+    candidate = FRONTEND_DIR / full_path
+    if candidate.is_file():
+        return FileResponse(candidate)
+    return FileResponse(FRONTEND_DIR / "index.html")

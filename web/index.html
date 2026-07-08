@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>InternRoomie</title>
+    <meta name="description" content="Roommate matching for interns who actually checked out. Same city, same dates, real offer letters." />
+    <meta name="theme-color" content="#0071e3" />
+    <style>
+      /* Instant blue canvas so the boot splash never flashes white */
+      html, body { background: #0071e3; margin: 0; }
+      #root { min-height: 100dvh; }
+    </style>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("ir-theme");
+          var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+        } catch (e) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

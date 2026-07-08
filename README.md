@@ -2,20 +2,20 @@
 
 > **Tinder-style roommate matching for interns.** Swipe on verified interns in your city with overlapping dates, compatible budgets, and lifestyles that actually fit.
 
-Built with a **Python / FastAPI** backend, real-time **WebSocket** chat, and a dependency-free vanilla-JS frontend wrapped in an **Apple-grade design system** — automatic light & dark themes, glass materials, and spring physics. Runs out of the box with SQLite — no database setup, no build step.
+Built with a **Python / FastAPI** backend, real-time **WebSocket** chat, and a **React + Framer Motion** frontend with 21st.dev-style layouts. Runs out of the box with SQLite.
 
 ---
 
 ## ✨ Features
 
-- 🎨 **Apple-grade design** — auto light/dark with a toggle, SF system typography, frosted-glass nav, spring-based motion, and iMessage-style chat. The full design language lives in `.claude/skills/`
-- 🪪 **Offer-letter verification** — every intern uploads proof of their internship; an admin reviews it before they can swipe
-- 🧮 **Compatibility scoring (0–100)** — budget overlap, cleanliness, sleep schedule, guests, smoking, and drinking, each weighted — with "why you match" reasons shown on every card
-- 🔥 **Swipe deck** — drag-physics cards with LIKE/NOPE stamps, keyboard shortcuts (← → and space), a live score ring, and a restrained spring-pop "It's a match." moment
-- ⚡ **Real-time chat** — WebSocket-powered messaging with typing indicators, Delivered/Read receipts, and live match notifications
-- 🛡️ **Safety tools** — block, report, and unmatch
-- 📊 **Admin dashboard** — verification queue plus live platform stats
-- 🧪 **Test suite** — pytest coverage of the matching algorithm and the full API surface
+- 🎨 **Motion-first UI** with Framer Motion + 21st.dev-style layouts, light/dark themes, and spring physics
+- 🪪 **Offer-letter verification**: every intern uploads proof; an admin reviews it before they can swipe
+- 🧮 **Compatibility scoring (0-100)** on budget, cleanliness, sleep, guests, smoking, and drinking, with reasons on every card
+- 🔥 **Swipe deck** with drag physics, LIKE/NOPE stamps, keyboard shortcuts, and a springy match moment
+- ⚡ **Real-time chat** with typing indicators, Delivered/Read receipts, and live match pings
+- 🛡️ **Safety tools**: block, report, and unmatch
+- 📊 **Admin dashboard** for the verification queue plus live stats
+- 🧪 **Test suite** covering matching and the API surface
 
 ## 🧰 Tech stack
 
@@ -25,24 +25,32 @@ Built with a **Python / FastAPI** backend, real-time **WebSocket** chat, and a d
 | Database | SQLite by default (any SQLAlchemy URL works, e.g. Postgres) |
 | Auth | JWT (PyJWT) in httpOnly cookies · PBKDF2-SHA256 password hashing |
 | Real-time | Native FastAPI WebSockets |
-| Frontend | Vanilla JS single-page app served by FastAPI — no framework, no build step |
-| Design | Hand-rolled token-based design system (light + dark), documented as reusable skills in `.claude/skills/` |
+| Frontend | React + Vite + Tailwind + Framer Motion (21st.dev-style layouts) |
+| Design | Warm editorial tokens, Syne + Instrument Sans, motion-first UI |
 | Tests | pytest + httpx TestClient |
 
 ## 🚀 Quick start
 
 ```bash
-# 1. Create a virtualenv and install dependencies
+# 1. Backend
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-
-# 2. Seed the database (admin + 12 verified interns + 1 pending)
 python -m app.seed
-
-# 3. Run the server
 uvicorn app.main:app --reload
 
+# 2. Frontend (new terminal)
+cd web
+npm install
+npm run dev
+# → open http://localhost:5173  (proxies API to :8000)
+```
+
+Or build the React app and let FastAPI serve it from one port:
+
+```bash
+cd web && npm run build
+uvicorn app.main:app --reload
 # → open http://localhost:8000
 ```
 
@@ -54,10 +62,10 @@ Interactive API docs are at `http://localhost:8000/docs`.
 |---|---|---|---|
 | Intern | `alice@example.com` | `Password123!` | Has 1 match with a conversation + 3 interns who already liked her |
 | Intern | `ben@example.com` | `Password123!` | Matched with Alice |
-| Intern | `noah@example.com` | `Password123!` | Offer letter still in review — shows the pending flow |
+| Intern | `noah@example.com` | `Password123!` | Offer letter still in review (pending flow) |
 | Admin | `admin@internroomie.com` | `Admin123!` | Sees the verification queue (Noah is waiting) + stats |
 
-**Try the full loop:** log in as Alice → swipe right on David, Eva, or Kira → instant *It's a match!* 🎉 Then open two browsers (Alice + Ben) and watch messages, typing indicators, and read receipts sync live.
+**Try the full loop:** log in as Alice, swipe right on David, Eva, or Kira, then open two browsers (Alice + Ben) and watch messages, typing, and read receipts sync live.
 
 ## 🧭 How it works
 

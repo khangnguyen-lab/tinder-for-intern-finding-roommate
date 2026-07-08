@@ -15,8 +15,9 @@ say it to a friend, rewrite it.
 3. **Benefit before feature.** Not "WebSocket-powered chat" → "Messages land instantly."
 4. **No hype words.** Banned: revolutionary, powerful, seamless, cutting-edge, world-class, supercharge, unlock, elevate. The product sounds confident by being specific.
 5. **Numbers are copy.** "Matched on 6 lifestyle signals." Specifics create trust.
-6. **Periods in headlines. No exclamation marks** except the single match moment ("It's a match.").  One em dash per screen, max.
-7. **Sentence case everywhere** except brand names. Buttons are verbs: "Get started", "Send", "Approve". Never "Submit", "OK", "Click here".
+6. **Periods in headlines. No exclamation marks** except the match moment. **No em dashes.** Use commas, periods, or "to" instead.
+7. **Sentence case everywhere** except brand names. Buttons are verbs people actually say: "I'm in", "Say hey", "Send". Never "Submit", "OK", "Click here".
+8. **Sound like a person.** Gen Z-friendly, warm, a little dry. Not corporate Apple brochure copy. If it could be a LinkedIn post, rewrite it.
 
 ## Patterns
 
