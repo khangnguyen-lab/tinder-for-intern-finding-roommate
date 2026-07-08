@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# App data
+*.db
+uploads/*
+!uploads/.gitkeep
+
+# Environment
+.env
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Claude session config (keep .claude/skills/ tracked)
+.claude/settings.local.json
+.claude/launch.json
